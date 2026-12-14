@@ -63,7 +63,7 @@ for index, name in enumerate(names, 1):
         if exc.code == 404:
             item["status"] = "unavailable"
         elif exc.code == 403:
-            item["status"] = "restricted"
+            item["status"] = "unknown"
         print("  metadata:", name, exc.code)
     except Exception as exc:
         print("  metadata skipped:", name, str(exc)[:120])
