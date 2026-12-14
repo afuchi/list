@@ -70,8 +70,15 @@ function card(name,category){const m=meta.get(name)||{};const status=communitySt
 function render(){drawFilters();const dir=$("#directory");let shown=0;const chunks=groups.filter(g=>active==="All"||g.name===active).map(g=>{const subs=g.subs.filter(n=>{const status=communityStatus.get(n);return status!=="unavailable"&&status!=="restricted"&&(n.toLowerCase().includes(query)||g.name.toLowerCase().includes(query))});if(!subs.length)return "";shown+=subs.length;return '<section class="section"><div class="sectionhead"><h2>'+g.name+'</h2><span>'+subs.length+' communities</span></div><div class="grid">'+subs.map(n=>card(n,g.name)).join("")+'</div></section>'});dir.innerHTML=chunks.join("")||'<div class="empty">No communities match that search.</div>';$("#count").textContent=shown.toLocaleString()+" communities shown · "+unique.length.toLocaleString()+" listed"}
 $("#search").addEventListener("input",e=>{query=e.target.value.toLowerCase().trim();render()});
 render();
-// Reddit's public about endpoint supplies community artwork/descriptions. Cards remain usable if requests are blocked.
-async function loadMeta(){const names=unique;let i=0;const workers=Array.from({length:5},async()=>{while(i<names.length){const n=names[i++];try{const r=await fetch('https://www.reddit.com/r/'+encodeURIComponent(n)+'/about.json?raw_json=1',{headers:{Accept:'application/json'},credentials:'omit'});if(r.ok){const j=await r.json();if(j.data){meta.set(n,j.data);communityStatus.set(n,'available')}else communityStatus.set(n,'unknown')}else if(r.status===404){communityStatus.set(n,'unavailable')}else if(r.status===403){communityStatus.set(n,'restricted')}else{communityStatus.set(n,'unknown')}}catch{communityStatus.set(n,'unknown')}}});await Promise.all(workers);render()}
+// Reddit blocks or rate-limits direct browser requests on some networks. Route JSON
+// through a CORS-enabled relay so community artwork can load on GitHub Pages.
+async function redditJSON(path){
+  const target='https://www.reddit.com'+path;
+  const response=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(target));
+  if(!response.ok) throw new Error('Reddit relay returned '+response.status);
+  return response.json();
+}
+async function loadMeta(){const names=unique;let i=0;const workers=Array.from({length:3},async()=>{while(i<names.length){const n=names[i++];try{const j=await redditJSON('/r/'+encodeURIComponent(n)+'/about.json?raw_json=1');if(j.data){meta.set(n,j.data);communityStatus.set(n,'available')}else communityStatus.set(n,'unknown')}catch{communityStatus.set(n,'unknown')}}});await Promise.all(workers);render()}
 loadMeta();
 
 // Pick a fresh image from a random listed community on every visit.
@@ -80,9 +87,8 @@ async function loadRandomHero(){
   const candidates=[...unique].sort(()=>Math.random()-.5);
   for(const name of candidates.slice(0,12)){
     try{
-      const response=await fetch('https://www.reddit.com/r/'+encodeURIComponent(name)+'/hot.json?limit=50&raw_json=1',{headers:{Accept:'application/json'},credentials:'omit'});
+      const data=await redditJSON('/r/'+encodeURIComponent(name)+'/hot.json?limit=50&raw_json=1');
       if(!response.ok) continue;
-      const data=await response.json();
       const posts=(data.data?.children||[]).map(x=>x.data).filter(p=>p && p.over_18===true && p.preview?.images?.[0]?.source?.url);
       if(!posts.length) continue;
       const post=posts[Math.floor(Math.random()*posts.length)];
