@@ -38,7 +38,7 @@ def save_image(url, name, suffix):
             return ""
         path = ASSETS / (name.lower() + "-" + suffix + ext)
         path.write_bytes(data)
-        return "../assets/subreddits/" + path.name
+        return "assets/subreddits/" + path.name
     except Exception as exc:
         print("  image skipped:", name, suffix, str(exc)[:120])
         return ""
