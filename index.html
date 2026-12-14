@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111114"><meta name="description" content="A searchable visual index of communities listed in the ListOfSubreddits NSFW directory.">
+<title>Subreddit Atlas</title>
+<style>
+:root{color-scheme:dark;--bg:#101013;--panel:#19191f;--panel2:#202027;--line:#303039;--muted:#a3a3ad;--text:#f4f3f6;--accent:#ff6b85}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#33212a 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:inherit;text-decoration:none}.shell{max-width:1440px;margin:auto;padding:28px 28px 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:48px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.04em;font-size:19px}.mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#ff718a,#a94c80);display:grid;place-items:center;font-size:20px;box-shadow:0 6px 24px #ff557533}.source{color:var(--muted);font-size:13px}
+.hero{max-width:780px;margin:0 auto 34px;text-align:center}.eyebrow{color:var(--accent);font-weight:750;text-transform:uppercase;letter-spacing:.16em;font-size:11px}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-.065em;margin:12px 0}.hero p{color:var(--muted);font-size:16px;margin:0 auto 24px;max-width:600px}
+.searchwrap{max-width:650px;margin:auto;position:relative}.searchwrap input{width:100%;border:1px solid var(--line);border-radius:14px;padding:17px 18px 17px 48px;background:#1a1a20;color:var(--text);font:inherit;outline:none}.searchwrap input:focus{border-color:#b75a78;box-shadow:0 0 0 3px #ff6b8518}.searchicon{position:absolute;left:17px;top:15px;color:#999}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:30px 0 18px;flex-wrap:wrap}.filters{display:flex;gap:8px;overflow:auto;max-width:100%;padding:2px}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:#c6c5cc;padding:8px 13px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px}.chip.active{background:#462532;border-color:#98516a;color:#fff}.count{color:var(--muted);font-size:13px}
+.section{margin:28px 0 42px;scroll-margin-top:20px}.sectionhead{display:flex;align-items:baseline;gap:12px;margin:0 0 14px}.sectionhead h2{font-size:19px;letter-spacing:-.03em;margin:0}.sectionhead span{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:13px}
+.card{min-width:0;background:linear-gradient(145deg,#202027,#18181e);border:1px solid #303039;border-radius:14px;overflow:hidden;transition:transform .18s,border-color .18s,background .18s;display:flex;flex-direction:column}.card:hover{transform:translateY(-3px);border-color:#8b4b62;background:#25232a}
+.cover{height:104px;background:linear-gradient(120deg,#30202a,#292937 60%,#20202a);position:relative;overflow:hidden}.cover img{width:100%;height:100%;object-fit:cover;opacity:.72}.avatar{width:48px;height:48px;border-radius:14px;border:3px solid #1d1d23;background:#292932;object-fit:cover;position:absolute;left:14px;bottom:-16px}.fallback{display:grid;place-items:center;height:100%;font-size:31px;color:#e88aa0;background:radial-gradient(circle at 30% 20%,#694052,#292631 70%)}
+.cardbody{padding:23px 14px 14px;display:flex;flex-direction:column;flex:1}.name{font-weight:750;font-size:15px;letter-spacing:-.02em}.desc{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.4;min-height:34px}.cardfoot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:#a6a4ae;font-size:11px}.open{color:#f18ca3;font-weight:700}
+.empty{padding:50px 20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.notice{max-width:760px;margin:0 auto 22px;padding:13px 16px;border:1px solid #5b414b;background:#281d23;border-radius:12px;color:#d9cbd0;font-size:12px;text-align:center}.notice strong{color:#fff}.footer{border-top:1px solid var(--line);padding-top:20px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:600px){.shell{padding:18px 15px 50px}header{margin-bottom:38px}.source{display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cover{height:82px}.cardbody{padding:21px 10px 11px}.name{font-size:13px}.desc{font-size:11px}.hero p{font-size:14px}}
+</style>
+</head>
+<body><main class="shell">
+<header><a class="brand" href="#"><span class="mark">✳</span> subreddit atlas</a><a class="source" href="https://www.reddit.com/r/ListOfSubreddits/wiki/nsfw/" target="_blank" rel="noopener">Source directory ↗</a></header>
+<section class="hero"><div class="eyebrow">Community directory</div><h1>Find your corner<br>of Reddit.</h1><p>A visual, searchable index of communities collected in the ListOfSubreddits NSFW wiki.</p>
+<div class="notice"><strong>18+ only.</strong> This directory links to adult-oriented Reddit communities. Content is hosted and controlled by Reddit, not this site.</div>
+<div class="searchwrap"><span class="searchicon">⌕</span><input id="search" type="search" placeholder="Search communities or categories…" autocomplete="off"></div></section>
+<div class="toolbar"><nav class="filters" id="filters"></nav><div class="count" id="count">Loading directory…</div></div>
+<div id="directory"></div>
+<footer class="footer"><span>Independent directory · Not affiliated with Reddit</span><span>Community names and links sourced from <a href="https://www.reddit.com/r/ListOfSubreddits/wiki/nsfw/" target="_blank" rel="noopener">r/ListOfSubreddits</a>.</span></footer>
+</main>
+<script>
+const seed = [
+["General","nsfw,nsfw2,bonermaterial,nsfw411,iWantToFuckHer,exxxtras,distension,bimbofetish,christiangirls,dirtygaming,sexybutnotporn,femalepov,omgbeckylookathiscock,sexygirls,breedingmaterial,canthold,toocuteforporn,justhotwomen,stripgirls,hotstuffnsfw,uncommonposes,gifsofremoval,nostalgiafapping,truefmk,nudes,slut"],
+["Looking for","TipOfMyPenis,pornID"],
+["Age · MILF","milf,gonewild30plus,preggoporn,realmoms,agedbeauty,40plusgonewild,maturemilf"],
+["Age · Teen","legalteens,collegesluts,adorableporn,legalteensXXX,gonewild18,18_19,just18,PornStarletHQ,fauxbait,barelylegalteens"],
+["Amateur","realgirls,amateur,homemadexxx,dirtypenpals,FestivalSluts,CollegeAmateurs,amateurcumsluts,nsfw_amateurs,funwithfriends,randomsexiness,amateurporn,normalnudes,ItsAmateurHour,irlgirls,verifiedamateurs,NSFWverifiedamateurs"],
+["Cam","Camwhores,camsluts,streamersgonewild"],
+["Gonewild","GoneWild,PetiteGoneWild,gonewildstories,GoneWildTube,treesgonewild,gonewildaudio,GWNerdy,gonemild,altgonewild,gifsgonewild,analgw,gonewildsmiles,onstageGW,RepressedGoneWild,bdsmgw,UnderwearGW,LabiaGW,TributeMe,WeddingsGoneWild,gwpublic,assholegonewild,leggingsgonewild,dykesgonewild,goneerotic,snapchatgw,gonewildhairy,gonewildtrans,gonwild,ratemynudebody"],
+["Couples","GWCouples,gonewildcouples,gwcumsluts,WouldYouFuckMyWife,couplesgonewild"],
+["Animated","rule34,ecchi,futanari,doujinshi,yiff,furry,monstergirl,rule34_comics,sex_comics,hentai,hentai_gif,WesternHentai,hentai_irl,traphentai,hentaibondage,overwatch_porn,pokeporn,bowsette,rule34lol,rule34overwatch"],
+["BDSM","BDSM,Bondage,BDSMcommunity,bdsmgw,femdom"],
+["Body parts","ass,asstastic,facedownassup,assinthong,bigasses,buttplug,TheUnderbun,booty,pawg,paag,cutelittlebutts,hipcleavage,frogbutt,HungryButts,cottontails,lovetowatchyouleave,celebritybutts,cosplaybutts,whooties,booty_queens,twerking,anal,painal,masterofanal,buttsharpies,boobies,TittyDrop,boltedontits,boobbounce,boobs,downblouse,homegrowntits,cleavage,breastenvy,youtubetitties,torpedotits,thehangingboobs,tits,amazingtits,titstouchingtits"],
+["Body type","bodyperfection,samespecies,athleticgirls,coltish,curvy,gonewildplus,thick,juicyasians,voluptuous,biggerthanyouthought,jigglefuck,chubby,SlimThick,massivetitsnass,thicker,tightsqueeze,casualjiggles,bbw,amazingcurves,fitgirls,fitnakedgirls,dirtysmall,xsmallgirls,funsized,hugedicktinychick,petite,skinnytail"],
+["Celebrity","volleyballgirls,Ohlympics,celebnsfw,WatchItForThePlot,nsfwcelebarchive,celebritypussy,oldschoolcoolNSFW,extramile,jerkofftocelebs,onoffcelebs,celebswithbigtits,youtubersgonewild"],
+["Cum","cumsluts,GirlsFinishingTheJob,cumfetish,cumcoveredfucking,cumhaters,thickloads,before_after_cumsluts,pulsatingcumshots,impressedbycum,creampies,throatpies,FacialFun,cumonclothes,oralcreampie,creampie"],
+["Ethnicity","damngoodinterracial,AsianHotties,AsiansGoneWild,realasians,AsianNSFW,nextdoorasians,asianporn,bustyasians,IndianBabes,indiansgonewild,NSFW_Japan,javdownloadcenter,kpopfap,NSFW_Korea,WomenOfColor,darkangels,ebony,Afr odisiac,ginger,redheads,latinas,latinasgw,latinacuties,palegirls,snowwhites"],
+["Gifs","NSFW_GIF,nsfw_gifs,porn_gifs,porninfifteenseconds,CuteModeSlutMode,60fpsporn,NSFW_HTML5,the_best_nsfw_gifs,verticalgifs,besthqporngifs"],
+["Groups","twingirls,groupofnudegirls,Ifyouhadtopickone"],
+["Hardcore","nsfwhardcore,SheLikesItRough,strugglefucking,whenitgoesin,outercourse,gangbang,pegging,insertions,passionx,xsome,shefuckshim,cuckold,cuckquean,breeding,forcedcreampie,amateurgirlsbigcocks,bbcsluts,facesitting,nsfw_plowcam,pronebone,facefuck,girlswhoride"],
+["High quality","highresNSFW"],
+["Individuals","remylacroix,Anjelica_Ebbi,BlancNoir,rileyreid,tessafowler,lilyivy,mycherrycrush,gillianbarnes,emilybloom,miamalkova,sashagrey,angelawhite,miakhalifa,alexapearl,missalice_18,lanarhoades,evalovia,GiannaMichaels,erinashford,sextrophies,sabrina_nichole,LiyaSilver,MelissaDebling,AdrianaChechik,abelladanger,sarah_xxx,dollywinks,funsizedasian,Kawaiiikitten,legendarylootz,sexyflowerwater,keriberry_420,justpeachyy,hopelesssofrantic"],
+["Lesbian","lesbians,StraightGirlsPlaying,girlskissing,mmgirls,dykesgonewild,justfriendshavingfun"],
+["Men","ladybonersgw,massivecock,chickflixxx,gaybrosgonewild,sissies,penis,monsterdicks,thickdick"],
+["Outfits","OnOff,nsfwoutfits,girlswithglasses,collared,seethru,sweatermeat,cfnm,nsfwfashion,leotards,whyevenwearanything,shinyporn,gothsluts,bikinis,bikinibridge,nsfwcosplay,nsfwcostumes,girlsinschooluniforms,tightdresses,upskirt,SchoolgirlSkirts,stockings,thighhighs,Bottomless_Vixens,tightshorts,tight_shorts,lingerie,pantiestotheside"],
+["Professional / sites","porn,suicidegirls,GirlsDoPorn,pornstarhq,porninaminute"],
+["Public","ChangingRooms,workgonewild,FlashingGirls"]
+];
+const clean=s=>s.trim().replace(/[^a-zA-Z0-9_]/g,"");
+let groups=seed.map(([name,list])=>({name,subs:[...new Set(list.split(",").map(clean).filter(Boolean))]}));
+const unique=[...new Set(groups.flatMap(g=>g.subs))];
+const meta=new Map();
+const $=s=>document.querySelector(s);
+let active="All",query="";
+function drawFilters(){const cats=["All",...groups.map(g=>g.name)];$("#filters").innerHTML=cats.map(c=>'<button class="chip '+(active===c?'active':'')+'" data-cat="'+c.replace(/"/g,"&quot;")+'">'+c+'</button>').join("");$("#filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.cat;render()})}
+function card(name,category){const m=meta.get(name)||{};const icon=m.icon||m.community_icon||"";const banner=m.banner_img||m.banner_background_image||"";const img=icon.replace(/&amp;/g,"&");const cover=banner.replace(/&amp;/g,"&");const desc=(m.public_description||"Community on Reddit.").replace(/[<>]/g,"").slice(0,100);return '<a class="card" href="https://www.reddit.com/r/'+encodeURIComponent(name)+'/" target="_blank" rel="noopener"><div class="cover">'+(cover?'<img loading="lazy" src="'+cover+'" onerror="this.remove()">':'<div class="fallback">✳</div>')+(img?'<img class="avatar" loading="lazy" src="'+img+'" onerror="this.style.display=\'none\'">':'<div class="avatar fallback">r/</div>')+'</div><div class="cardbody"><div class="name">r/'+name+'</div><div class="desc">'+desc+'</div><div class="cardfoot"><span>'+category+'</span><span class="open">Visit ↗</span></div></div></a>'}
+function render(){drawFilters();const dir=$("#directory");let shown=0;const chunks=groups.filter(g=>active==="All"||g.name===active).map(g=>{const subs=g.subs.filter(n=>n.toLowerCase().includes(query)||g.name.toLowerCase().includes(query));if(!subs.length)return "";shown+=subs.length;return '<section class="section"><div class="sectionhead"><h2>'+g.name+'</h2><span>'+subs.length+' communities</span></div><div class="grid">'+subs.map(n=>card(n,g.name)).join("")+'</div></section>'});dir.innerHTML=chunks.join("")||'<div class="empty">No communities match that search.</div>';$("#count").textContent=shown.toLocaleString()+" communities shown · "+unique.length.toLocaleString()+" listed"}
+$("#search").addEventListener("input",e=>{query=e.target.value.toLowerCase().trim();render()});
+render();
+// Reddit's public about endpoint supplies community artwork/descriptions. Cards remain usable if requests are blocked.
+async function loadMeta(){const names=unique;let i=0;const workers=Array.from({length:5},async()=>{while(i<names.length){const n=names[i++];try{const r=await fetch('https://www.reddit.com/r/'+encodeURIComponent(n)+'/about.json?raw_json=1',{headers:{Accept:'application/json'}});if(r.ok){const j=await r.json();if(j.data)meta.set(n,j.data)}}catch{} }});await Promise.all(workers);render()}
+loadMeta();
+</script></body></html>
