@@ -66,7 +66,7 @@ const communityStatus=new Map();
 const $=s=>document.querySelector(s);
 let active="All",query="";
 function drawFilters(){const cats=["All",...groups.map(g=>g.name)];$("#filters").innerHTML=cats.map(c=>'<button class="chip '+(active===c?'active':'')+'" data-cat="'+c.replace(/"/g,"&quot;")+'">'+c+'</button>').join("");$("#filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.cat;render()})}
-function card(name,category){const m=meta.get(name)||{};const status=communityStatus.get(name)||'checking';const icon=m.icon||m.community_icon||m.icon_img||'';const banner=m.banner_img||m.banner_background_image||'';const img=icon.replace(/&amp;/g,'&');const cover=banner.replace(/&amp;/g,'&');const desc=(m.public_description||'Community on Reddit.').replace(/[<>]/g,'').slice(0,100);const label=status==='available'?'Available':status==='unavailable'?'Banned / unavailable':status==='restricted'?'Restricted':status==='unknown'?'Status unknown':'Checking…';return '<a class="card" href="https://www.reddit.com/r/'+encodeURIComponent(name)+'/'+'" target="_blank" rel="noopener"><div class="cover">'+(cover?'<img loading="lazy" src="'+cover+'" onerror="this.remove()">':'<div class="fallback">✳</div>')+(img?'<img class="avatar" loading="lazy" src="'+img+'" onerror="this.style.display=\'none\'">':'<div class="avatar fallback">r/</div>')+'</div><div class="cardbody"><div class="name">r/'+name+'</div><div class="desc">'+desc+'</div><div class="cardfoot"><span>'+category+'</span><span class="status '+(status==='unavailable'?'unavailable':status==='restricted'?'restricted':status==='unknown'?'unknown':'')+'">'+label+'</span></div></div></a>'}
+function card(name,category){const m=meta.get(name)||{};const status=communityStatus.get(name)||'checking';const icon=m.icon||m.community_icon||m.icon_img||'';const banner=m.banner_img||m.banner_background_image||m.fallback_image||'';const img=icon.replace(/&amp;/g,'&');const cover=banner.replace(/&amp;/g,'&');const desc=(m.public_description||'Community on Reddit.').replace(/[<>]/g,'').slice(0,100);const label=status==='available'?'Available':status==='unavailable'?'Banned / unavailable':status==='restricted'?'Restricted':status==='unknown'?'Status unknown':'Checking…';return '<a class="card" href="https://www.reddit.com/r/'+encodeURIComponent(name)+'/'+'" target="_blank" rel="noopener"><div class="cover">'+(cover?'<img loading="lazy" src="'+cover+'" onerror="this.remove()">':'<div class="fallback">✳</div>')+(img?'<img class="avatar" loading="lazy" src="'+img+'" onerror="this.style.display=\'none\'">':'<div class="avatar fallback">r/</div>')+'</div><div class="cardbody"><div class="name">r/'+name+'</div><div class="desc">'+desc+'</div><div class="cardfoot"><span>'+category+'</span><span class="status '+(status==='unavailable'?'unavailable':status==='restricted'?'restricted':status==='unknown'?'unknown':'')+'">'+label+'</span></div></div></a>'}
 function render(){drawFilters();const dir=$("#directory");let shown=0;const chunks=groups.filter(g=>active==="All"||g.name===active).map(g=>{const subs=g.subs.filter(n=>{const status=communityStatus.get(n);return status!=="unavailable"&&(n.toLowerCase().includes(query)||g.name.toLowerCase().includes(query))});if(!subs.length)return "";shown+=subs.length;return '<section class="section"><div class="sectionhead"><h2>'+g.name+'</h2><span>'+subs.length+' communities</span></div><div class="grid">'+subs.map(n=>card(n,g.name)).join("")+'</div></section>'});dir.innerHTML=chunks.join("")||'<div class="empty">No communities match that search.</div>';$("#count").textContent=shown.toLocaleString()+" communities shown · "+unique.length.toLocaleString()+" listed"}
 $("#search").addEventListener("input",e=>{query=e.target.value.toLowerCase().trim();render()});
 render();
@@ -93,14 +93,14 @@ async function loadRandomHero(){
     const response=await fetch('./data/communities.json',{cache:'no-store'});
     if(!response.ok) throw new Error('Local artwork data unavailable');
     const data=await response.json();
-    const candidates=Object.entries(data).filter(([name,item])=>item.banner_img||item.icon);
+    const candidates=Object.entries(data).filter(([name,item])=>item.banner_img||item.icon||item.fallback_image);
     if(!candidates.length) throw new Error('No local artwork collected yet');
     const [name,item]=candidates[Math.floor(Math.random()*candidates.length)];
-    const url=item.banner_img||item.icon;
+    const url=item.banner_img||item.icon||item.fallback_image;
     image.onload=()=>{image.hidden=false};
     image.onerror=()=>{image.hidden=true};
     image.src=url;
-    credit.textContent='Community artwork from r/'+name;
+    credit.textContent=item.banner_img||item.icon?'Community artwork from r/'+name:'Category artwork · '+(item.category||'Community directory');
   }catch(error){
     credit.textContent='Community directory';
     console.warn('Local hero artwork unavailable:',error);
